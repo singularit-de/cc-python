@@ -46,7 +46,6 @@ omit = [
     "*/settings/*",
     "*/settings.py",
     ".venv/*",
-    "*/node_modules/*",
 ]
 
 [tool.coverage.report]
