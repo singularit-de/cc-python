@@ -48,7 +48,7 @@ class User(AbstractUser):
         verbose_name = _("User")
         verbose_name_plural = _("Users")
 {% if cookiecutter.username_type == "email" %}
-        ordering = ["email"]
+        ordering = ("email",)
 
     def __repr__(self):
         return f"User({self.email})"
@@ -56,7 +56,7 @@ class User(AbstractUser):
     def __str__(self):
         return self.email
 {% else %}
-        ordering = ["username"]
+        ordering = ("username",)
 
     def __repr__(self):
         return f"User({self.username})"

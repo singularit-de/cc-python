@@ -3,7 +3,7 @@ from .base import *  # noqa
 SECRET_KEY = env.str("DJANGO_SECRET_KEY")
 DEBUG = False
 
-FRONTEND_URL = "http://localhost:5173"  # TODO: Update this to your frontend URL in stagings
+FRONTEND_URL = "http://localhost:5173"  # TODO: Update this to your frontend URL in staging
 
 ALLOWED_HOSTS = [".v2.singular-it-test.de"]
 
