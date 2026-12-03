@@ -1,4 +1,3 @@
-# Third Party Packages
 from django.core.exceptions import PermissionDenied
 from django.core.exceptions import ValidationError as DjangoValidationError
 from django.http import Http404

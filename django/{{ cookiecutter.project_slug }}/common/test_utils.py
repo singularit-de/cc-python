@@ -1,7 +1,5 @@
 from collections import OrderedDict
-from typing import Union
 
-from django.contrib.auth import get_user_model
 from django.db import models
 from django.db.models import QuerySet
 
@@ -11,15 +9,13 @@ class CompareModelObjectsMixin:
         """
         Asserts that the expected list is a subset of the result list.
 
-        Parameters
-        ----------
-        expected : list
-            The expected sub-list or item in the list.
-        result : list
-            The actual result list.
+        :param expected: The expected sub-list or item in the list.
+        :type expected: list
+        :param result: The actual result list.
+        :type result: list
 
-        Examples
-        ----------
+        Examples::
+
             >>> self.assertListContains([1, 2], [1, 2, 3])
             None
             >>> self.assertListContains([1, 2, 3], [1, 2])
@@ -28,25 +24,25 @@ class CompareModelObjectsMixin:
             AssertionError:
         """
         self.assertTrue(
-            all([i in result for i in expected]),
+            all(item in result for item in expected),
             f"\nExpected sub-list/item: {expected}\nActual result: {result}",
         )
 
     def assertModelObjectsListEqual(  # noqa N802
-        self, expected: list[Union[dict, object]], result: list[Union[dict, object]] | QuerySet
+        self, expected: list[dict | object], result: list[dict | object] | QuerySet
     ) -> None:
         """
         Compares a list of objects with another list of objects. If the objects are not
-        of type `dict` or `OrderedDict` type, `dict(instance)` is used. If it is a model
-        instance, `.__dict__` is used. If a key is not present in  object of the
-        expected list, it is ignored. For example this is good for excluding created_at
-        and updated_at fields in comparison.
+        of type ``dict`` or ``OrderedDict`` type, ``dict(instance)`` is used. If it is a
+        model instance, ``.__dict__`` is used. If a key is not present in object of the
+        expected list, it is ignored. For example this is good for excluding
+        ``created_at`` and ``updated_at`` fields in comparison.
 
         :param expected: The expected list of objects. Keys that are not present in the
-            objects of this list areignored.
+            objects of this list are ignored.
         :param result: The actual result list of objects.
 
-        **Examples**:
+        Examples::
 
             >>> self.assertModelObjectsListEqual(
             >>>     [{"a":1}, {"a":2}], [{"a":1}, {"a":3}]
@@ -76,42 +72,42 @@ class CompareModelObjectsMixin:
 
     def assertModelObjectEquals(  # noqa N802
         self,
-        expected: Union[dict, object],
-        result: Union[dict, object],
+        expected: dict | object,
+        result: dict | object,
     ) -> None:
         """
-        Compares an object with another object. If the objects are not of type `dict`
-        or `OrderedDict` type, `dict(instance)` is used. If it is a model instance,
-        `.__dict__` is used. If a key is not present in the
-        expected object, it is ignored. For example this is good for excluding
-        created_at and updated_at fields in comparison.
+        Compares an object with another object. If the objects are not of type ``dict``
+        or ``OrderedDict`` type, ``dict(instance)`` is used. If it is a model instance,
+        ``.__dict__`` is used. If a key is not present in the expected object, it is
+        ignored. For example this is good for excluding ``created_at`` and
+        ``updated_at`` fields in comparison.
 
         :param expected: The expected object. Keys that are not present in this object
             are ignored.
         :param result: The actual result object.
 
-        Examples:
-        ----------
+        Examples::
 
-        >>> self.assertModelObjectEquals({"a": 1, "b": 2}, {"a": 1, "b": 3})  # Fails
-        Traceback (most recent call last):
-        ...
-        AssertionError:
-        >>> self.assertModelObjectEquals(
-        >>>     {"a":1}, {"a":1, "b":2}
-        >>> ) # Succeeds because b is ignored
-        None
-        >>> self.assertModelObjectEquals({"a": 1, "b": 2}, {"a": 1, "b": 2})
-        None
-        >>> self.assertModelObjectEquals({"a": 1, "b": 2}, {"a": 1, "c": 1})
-        None
+            >>> self.assertModelObjectEquals({"a": 1, "b": 2}, {"a": 1, "b": 3})  # Fails
+            Traceback (most recent call last):
+            ...
+            AssertionError:
+            >>> self.assertModelObjectEquals(
+            >>>     {"a":1}, {"a":1, "b":2}
+            >>> ) # Succeeds because b is ignored
+            None
+            >>> self.assertModelObjectEquals({"a": 1, "b": 2}, {"a": 1, "b": 2})
+            None
+            >>> self.assertModelObjectEquals({"a": 1, "b": 2}, {"a": 1, "c": 1})
+            None
         """
+        # nosemgrep: bandit.B101
         assert type(expected) is not list and type(result) is not list, "Use assertModelObjectsListEqual for lists"
         d1, d2 = self.__compare(expected, result)
         self.assertEqual(len(d1), 0, f"\nExpected: {d1}\nActual result: {d2}")
         self.assertEqual(len(d2), 0, f"\nExpected: {d1}\nActual result: {d2}")
 
-    def __to_dict(self, obj: Union[dict, object, None]) -> dict:
+    def __to_dict(self, obj: dict | object | None) -> dict:
         try:
             return obj if type(obj) in (dict, OrderedDict) else dict(obj)
         except TypeError:  # Model instances
@@ -143,8 +139,8 @@ class CompareModelObjectsMixin:
 
     def __compare(
         self,
-        obj_1: Union[dict, list, object, None],
-        obj_2: Union[dict, list, object, None],
+        obj_1: dict | list | object | None,
+        obj_2: dict | list | object | None,
     ) -> tuple[dict, dict]:
         old = {}
         new = {}
@@ -184,5 +180,3 @@ class CompareModelObjectsMixin:
                     old.update({k: v})
 
         return old, new
-
-

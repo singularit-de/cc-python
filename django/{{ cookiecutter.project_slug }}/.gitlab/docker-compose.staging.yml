@@ -16,6 +16,8 @@ services:
       postgres:
         condition: service_healthy
     command: [ "uv", "run", "manage.py", "migrate" ]
+    security_opt:
+      - no-new-privileges:true
 
   app:
     extends:
@@ -28,6 +30,7 @@ services:
     command: ["uv", "run", "gunicorn", "-b", ":8000", "--workers=3", "--enable-stdio-inheritance", "{{ cookiecutter.project_slug }}.wsgi:application"]
     expose:
       - 8000
+
   postgres:
     networks:
       default:
@@ -45,6 +48,8 @@ services:
       test: [ "CMD", "pg_isready", "-q", "-U", "${POSTGRES_USER}" ]
       retries: 3
       timeout: 5s
+    security_opt:
+      - no-new-privileges:true
 
 
 volumes:
