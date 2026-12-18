@@ -16,7 +16,6 @@ django-test:
 deploy-check:
   stage: test
   interruptible: true
-  allow_failure: true
   image: orbisk/django-test:{{ cookiecutter.python_version }}
   extends:
     - .size:medium
@@ -25,6 +24,3 @@ deploy-check:
     DJANGO_SECRET_KEY: "not-very-secret-but-it's-fine-for-this-very-cool-deploy-check"
   script:
     - uv run manage.py check --deploy --fail-level DEBUG --force-color
-  rules:
-    - if: $CI_COMMIT_REF_PROTECTED
-      allow_failure:  false

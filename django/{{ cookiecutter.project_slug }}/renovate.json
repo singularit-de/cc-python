@@ -1,7 +1,7 @@
 {
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
   "extends": [
-    "github>singularit-de/renovate-config#0.0.10",
+    "github>singularit-de/renovate-config#0.0.11",
     "group:allNonMajor"
   ],
   "packageRules": [
@@ -15,7 +15,14 @@
     },
     {
       "groupName": "python",
-      "matchPackagePatterns": ["^python$", "^orbisk/django-test$"]
+      "matchPackagePatterns": [
+        "^python$",
+        "^orbisk/django-test$"
+      ]
+    },
+    {
+      "matchDatasources": ["docker"],
+      "groupName": "docker {{depName}}"
     }
   ]
 }
