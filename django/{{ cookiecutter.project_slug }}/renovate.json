@@ -22,7 +22,7 @@
     },
     {
       "matchDatasources": ["docker"],
-      "groupName": "docker {{depName}}"
+      "groupName": "docker {% raw %}{{depName}}{% endraw %}"
     }
   ]
 }
