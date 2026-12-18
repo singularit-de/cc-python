@@ -1,0 +1,34 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "extends": [
+    "github>singularit-de/renovate-config#0.0.11",
+    "group:allNonMajor"
+  ],
+  "packageRules": [
+    {
+      "matchUpdateTypes": [
+        "minor"
+      ],
+      "minimumReleaseAge": "4 days"
+    },
+    {
+      "matchUpdateTypes": [
+        "patch"
+      ],
+      "minimumReleaseAge": "2 days"
+    },
+    {
+      "matchDatasources": [
+        "docker"
+      ],
+      "groupName": "docker {% raw %}{{depName}}{% endraw %}"
+    },
+    {
+      "groupName": "python",
+      "matchPackagePatterns": [
+        "^python$",
+        "^orbisk/django-test$"
+      ]
+    }
+  ]
+}
