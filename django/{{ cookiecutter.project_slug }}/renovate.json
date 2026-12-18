@@ -6,12 +6,22 @@
   ],
   "packageRules": [
     {
-      "matchUpdateTypes": ["minor"],
+      "matchUpdateTypes": [
+        "minor"
+      ],
       "minimumReleaseAge": "4 days"
     },
-        {
-      "matchUpdateTypes": ["patch"],
+    {
+      "matchUpdateTypes": [
+        "patch"
+      ],
       "minimumReleaseAge": "2 days"
+    },
+    {
+      "matchDatasources": [
+        "docker"
+      ],
+      "groupName": "docker {% raw %}{{depName}}{% endraw %}"
     },
     {
       "groupName": "python",
@@ -19,10 +29,6 @@
         "^python$",
         "^orbisk/django-test$"
       ]
-    },
-    {
-      "matchDatasources": ["docker"],
-      "groupName": "docker {% raw %}{{depName}}{% endraw %}"
     }
   ]
 }
